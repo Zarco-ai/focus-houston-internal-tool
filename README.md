@@ -1,99 +1,72 @@
-# FOCUS Houston Management Tool
+# Hi, I'm Christopher 👋
 
-**Christopher Zarco · Solutions Engineer (volunteer), FOCUS Houston · August 2026 – present**
+**Self-taught developer in Houston. I build software and AI tools that real teams use, and I check the AI's work instead of trusting it.**
 
-This is a web app that replaced a nonprofit's workflow from manually entering data into a
-system for recording what it gives to the families it serves, and for producing the
-monthly report its national office asks for.
+I ask a lot of questions, own my mistakes, and I'd rather be useful than impressive.
 
-> This is a public copy of a private production app.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=anthropic&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=flat&logo=openai&logoColor=white)
+![Google Workspace](https://img.shields.io/badge/Google_Workspace-4285F4?style=flat&logo=google&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat&logo=pytest&logoColor=white)
 
 ---
 
-## The problem
+## How I work
 
-FOCUS Houston supports mothers and their children with diapers, formula,
-clothing, classes and case management. Every month it reports its numbers to
-FOCUS North America.
+1. **Learn the work first.** I sit with the people doing it before I build anything.
+2. **Build what fits.** Plain code where rules must be exact, AI where it helps, a person wherever a mistake would be costly.
+3. **Check it against the source.** A number isn't right because a program produced it. It's right once it's been checked.
+4. **Hand it off.** Training, plain-language guides, and a runbook, so the tool doesn't depend on me.
 
-Before this app, staff wrote every distribution onto a piece of paper, and then transferred it manually a Google Sheets by hand:
+---
 
-- **The totals were wrong.** Spreadsheet formulas were broken, and 4 of 9 months didn't reconcile.
-- **Reporting took hours.** Each month's report was rebuilt by hand.
-- **Privacy was at risk.** Free-text notes sat next to the numbers.
+## What I've built
 
-## What I built
+### 📦 Distribution & intake app for a Houston nonprofit
+**[focus-houston-internal-tool](https://github.com/Zarco-ai/focus-houston-internal-tool)**
 
-| For | What it does |
-|---|---|
-| **Staff** | Count a distribution on a phone, review it, approve it. A review queue catches anything with no price or category. |
-| **Directors** | A Totals page with every metric the national template asks for, for any month, year or date range. |
-| **Reporting** | One click fills the organization's **own Google Sheet** in its exact format: a new tab per period and the app's totals. |
-| **Program health** | Client check-ins from a Google Form, an intake timer, and retention, engagement and turnover rates. |
-| **Admins** | Roles, an audit log of every change, backups, and import/export of history. |
+**The problem:** A nonprofit serving mothers and babies tracked every distribution with tally marks on paper and built its monthly funder report by hand.
 
-## Impact
+**What changed:** The center now uses the app on every distribution day and for intakes. Staff count donated goods on a phone, and the monthly report fills itself into the organization's own spreadsheet in the format its funders already know. No mother's name is ever stored.
 
-- **Reconciled 9 months of spreadsheets** (Jan–Sep 2026): found and fixed the
-  errors behind the broken totals, and corrected Non-Food Gifts-in-Kind.
-- **About $40K of in-kind goods** tracked for Jan–Sep 2026.
-- **180+ sessions and 22,000+ diapers** imported and checked against the
-  original sheets.
-- **The monthly report goes from hours to one click.**
-- **750+ automated tests.**
+**My role:** Volunteer developer. I ran discovery with the center director, scoped it, built it with Claude Code, trained both directors in person and on video, and wrote the handoff docs.
 
-## How it works
+**Under the hood:** Python · Flask · PostgreSQL · Alembic · Google sign-in with roles · Google Sheets and Forms integration · Render · 600+ automated tests. Prices are frozen onto each record when it's approved, so past reports never change.
 
-```mermaid
-flowchart LR
-    Staff([Staff on a phone]) -->|Google sign-in| App[Flask app]
-    App --> DB[(PostgreSQL)]
-    Form[Google Form] --> Sheet1[Responses Sheet]
-    Sheet1 -->|read-only service account| App
-    App -->|Editor on one Sheet| Report[Org's monthly report Sheet]
-```
+> This repo is a portfolio copy. The version the organization runs stays private to protect its data.
 
-- **One source of truth.** Every number on screen comes from the same functions, so they can't disagree.
-- **Values frozen at approval.** A price change later never rewrites history;
-  corrections go through the audit log.
-- **No names stored.** A client is a card number with a check digit, never a
-  name.
+### ⚖️ Statutory Agent: AI answers about Texas computer-crime law
+**[Computer-Crimes-Agent](https://github.com/Zarco-ai/Computer-Crimes-Agent)**
 
-## Security
+**The problem:** AI answers about the law sound confident even when they're wrong.
 
-- **Deny by default.** Every page needs Google sign-in from an allowlisted
-  account. Staff can reach only an explicit list of pages, and the server
-  enforces it, not just the links.
-- **CSRF tokens, rate limits, security headers** (CSP, HSTS) and session
-  expiry.
-- **Least privilege for Google:** read-only access to the form's Sheet, and
-  Editor on one report Sheet only.
-- **Safe exports:** text that looks like a spreadsheet formula is written as
-  text (CSV-injection defense).
-- **Secrets never in code:** environment variables only. Dependencies are
-  pinned with hashes and checked with `bandit` and `pip-audit`.
+**What changed:** Every answer cites the exact section of the statute behind it. A verifier checks each citation against what the system actually looked up, and if a claim can't be backed up, it refuses instead of guessing.
 
-## Tech stack
+**Under the hood:** OpenAI tool calling · Pinecone · Streamlit · a 42-question evaluation, including 14 questions it should refuse · 95 tests that run offline.
 
-Python 3.14 · Flask 3 · SQLAlchemy 2 · Alembic · PostgreSQL 18 · Authlib
-(Google OAuth) · Google Sheets API · Flask-Limiter · gunicorn · Docker ·
-Render (infrastructure as code) · pytest
+### 🔍 Data pipeline audit: Harris County business data
+**[Harris-CBP-2023-Audit](https://github.com/Zarco-ai/Harris-CBP-2023-Audit)**
 
-## Run it locally
+**The problem:** An AI-generated data pipeline produced numbers that looked right and weren't.
 
-```bash
-docker compose up -d                       # PostgreSQL on 127.0.0.1:5433
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt -r requirements-dev.txt
-flask --app run db upgrade                 # create the schema
-python seed.py                             # load the sample catalog
-python run.py                              # http://127.0.0.1:5001
-pytest                                     # the test suite
-```
+**What changed:** I traced the cause (nested categories counted twice), replaced 41 test checks that could never fail, and verified the results row by row against the Census Bureau's own API, with zero mismatches.
 
-Signing in needs a Google OAuth client (`GOOGLE_CLIENT_ID`,
-`GOOGLE_CLIENT_SECRET`); see `.env.example`.
+---
 
-## License
+## 📚 Currently learning
+- AWS Cloud Practitioner
+- System design, through the FOCUS build
+- Writing Python by hand, without AI
+- Computer science classes, starting this spring
 
-MIT
+---
+
+## 📬 Let's talk
+Hiring for a software or solutions role, or need a tool built for your team? I'd like to hear about it.
+
+📧 **zarco2457@gmail.com** · 💼 [LinkedIn](https://www.linkedin.com/in/christopher-zarco-41359a41b/)
